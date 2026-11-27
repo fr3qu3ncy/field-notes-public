@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baofeng UK Walkie Talkie Range — PMR446 to 10W Ham, Ranked (Nov 2026)</title>
+<style>
+  :root{
+    --bg:#0d0f14; --panel:#141822; --panel2:#1a2030; --line:#2a3245;
+    --txt:#e8ecf4; --dim:#9aa5bd; --amber:#f2a93b; --cyan:#37c8e0;
+    --red:#e5484d; --green:#46c17a; --silver:#c7cdd9;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--bg); color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55; padding-bottom:60px;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:0 16px;}
+  header{
+    padding:34px 0 26px; border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,#11151f 0%, var(--bg) 100%);
+  }
+  .kicker{color:var(--amber); font-size:12px; letter-spacing:2.5px; text-transform:uppercase; font-weight:700;}
+  h1{font-size:26px; line-height:1.25; margin:10px 0 6px; font-weight:800;}
+  h1 .amp{color:var(--amber);}
+  .sub{color:var(--dim); font-size:14px;}
+  h2{font-size:19px; margin:38px 0 14px; padding-bottom:8px; border-bottom:1px solid var(--line); font-weight:700;}
+  h2 .num{color:var(--amber); font-variant-numeric:tabular-nums; margin-right:8px;}
+  h3{font-size:15px; margin:20px 0 8px; color:var(--silver); font-weight:700;}
+  p{margin:10px 0; font-size:14.5px; color:var(--txt);}
+  .lead{font-size:15.5px; color:var(--dim);}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 16px; margin:12px 0;}
+  .card h3{margin-top:0;}
+  .tag{display:inline-block; font-size:11px; font-weight:700; letter-spacing:0.8px; text-transform:uppercase; padding:3px 9px; border-radius:20px; margin-right:6px; vertical-align:middle;}
+  .tag.amber{background:rgba(242,169,59,.15); color:var(--amber); border:1px solid rgba(242,169,59,.4);}
+  .tag.cyan{background:rgba(55,200,224,.12); color:var(--cyan); border:1px solid rgba(55,200,224,.4);}
+  .tag.red{background:rgba(229,72,77,.13); color:var(--red); border:1px solid rgba(229,72,77,.4);}
+  .tag.green{background:rgba(70,193,122,.12); color:var(--green); border:1px solid rgba(70,193,122,.4);}
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.5px;}
+  th,td{padding:9px 10px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line);}
+  th{color:var(--dim); font-size:11.5px; text-transform:uppercase; letter-spacing:1px; font-weight:700; background:var(--panel2);}
+  td{color:var(--txt);}
+  tr:last-child td{border-bottom:none;}
+  .tbl-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--line); border-radius:12px; background:var(--panel);}
+  .tbl-wrap table{margin:0;}
+  .spec-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0;}
+  .spec{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px;}
+  .spec .v{font-size:20px; font-weight:800; color:var(--txt); letter-spacing:-0.3px;}
+  .spec .v small{font-size:12px; color:var(--dim); font-weight:600;}
+  .spec .l{font-size:11px; color:var(--dim); text-transform:uppercase; letter-spacing:1px; margin-top:2px;}
+  .issue{border-left:3px solid var(--line); padding:10px 12px; margin:10px 0; background:var(--panel); border-radius:0 10px 10px 0;}
+  .issue.high{border-left-color:var(--red);}
+  .issue.med{border-left-color:var(--amber);}
+  .issue.low{border-left-color:var(--green);}
+  .issue .t{font-weight:700; font-size:14px;}
+  .issue .d{font-size:13.5px; color:var(--dim); margin-top:3px;}
+  .note{background:rgba(242,169,59,.08); border:1px solid rgba(242,169,59,.3); border-radius:10px; padding:12px 14px; font-size:13.5px; color:var(--txt); margin:12px 0;}
+  .note b{color:var(--amber);}
+  .good{color:var(--green); font-weight:700;}
+  .warn{color:var(--amber); font-weight:700;}
+  .bad{color:var(--red); font-weight:700;}
+  ul{margin:8px 0 8px 20px; font-size:14px;}
+  li{margin:5px 0;}
+  .check{list-style:none; margin-left:0;}
+  .check li{padding-left:26px; position:relative;}
+  .check li::before{content:"✓"; position:absolute; left:2px; color:var(--cyan); font-weight:800;}
+  footer{margin-top:44px; padding-top:18px; border-top:1px solid var(--line); color:var(--dim); font-size:12.5px;}
+  .code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; background:var(--panel2); padding:1px 6px; border-radius:5px; color:var(--cyan);}
+  audio{width:100%; margin:10px 0;}
+  .pdfbar{display:inline-block; margin:10px 0; padding:10px 16px; background:rgba(242,169,59,.12); border:1px solid rgba(242,169,59,.4); border-radius:10px; color:var(--amber); font-weight:700; font-size:13px; text-decoration:none;}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker">Buyer's Guide · Baofeng UK · 16 Models · 48 SKUs</div>
+    <h1>Baofeng Walkie Talkies — <span class="amp">PMR446 to 10W Ham, Ranked</span></h1>
+    <div class="sub">Researched 27 Nov 2026 · prices from baofengradio.co.uk walkie-talkie range (all on sale) · UK licensing · analogue + digital + antennas</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<p class="lead" style="margin-top:22px;">
+Baofeng UK is running site-wide discounts right now, and the walkie-talkie range is genuinely wide: sixteen
+base models from a £6.99 licence-free PMR446 unit up to a 55.99-pound GPS ham radio with a 12,000 mAh battery.
+This guide ranks the <b>analogue radios by value</b> for UK use (with the licence each one needs), shows what the
+<b>digital (DMR) option</b> actually adds, and closes with the <b>antenna and power physics</b> that decide your real range.
+</p>
+
+<div class="note">
+<b>Scope:</b> prices are the current sale prices (was-price shown where discounted) from
+<a href="https://baofengradio.co.uk/walkie-talkies/" style="color:var(--cyan)">baofengradio.co.uk/walkie-talkies</a>,
+captured 27 Nov 2026. Bundle SKUs (2-packs through 20-packs) collapse to their base model below.
+Nothing here is advice for repeaters or fixed stations — this is handheld territory.
+</div>
+
+<div class="card">
+  <h3><span class="tag cyan">Podcast</span> The walkie talkie deep dive — Owen &amp; Ben</h3>
+  <audio controls preload="metadata" src="podcast.mp3" style="width:100%; margin:10px 0;"></audio>
+  <p style="margin:0;"><a href="podcast.mp3" download="baofeng-walkie-talkies-podcast.mp3" style="color:var(--cyan); text-decoration:none; font-weight:700;">⬇ Download the episode (MP3)</a></p>
+</div>
+
+<h2><span class="num">01</span>The Licence Map (read this first)</h2>
+<p>Every Baofeng radio on the shelf is capable of frequencies that need a licence — the radios are
+frequency-programmable, so what you can <b>legally do</b> depends on the band, not the box. Three bands matter:</p>
+
+<table>
+<tr><th>Band</th><th>Frequencies</th><th>UK licence</th><th>Max power</th><th>Who it's for</th></tr>
+<tr>
+  <td><b>PMR446</b> <span class="tag green">licence-free</span></td>
+  <td>446.000–446.200 MHz (16 ch)</td>
+  <td><b>None</b> — legal in UK &amp; most of Europe, no Ofcom registration</td>
+  <td>50 mW</td>
+  <td>Family trips, dog walks, site crews — power on and talk</td>
+</tr>
+<tr>
+  <td><b>Amateur (ham)</b> <span class="tag amber">licensed</span></td>
+  <td>VHF 136–174 MHz · UHF 400–480 MHz (+ 220–260 MHz tri-band models)</td>
+  <td><b>Ofcom Amateur Licence</b> — Foundation is the cheap/easy entry (written test, no radio exam); Intermediate &amp; Full above it</td>
+  <td>10 W (VHF/UHF, Foundation)</td>
+  <td>Real range, repeaters, real community. The UV-5R family lives here</td>
+</tr>
+<tr>
+  <td><b>2 M band</b> <span class="tag red">full licence</span></td>
+  <td>433.05–435.00 MHz</td>
+  <td><b>Full (or Intermediate) 2 M licence</b> — Foundation does <b>not</b> cover it</td>
+  <td>5 W</td>
+  <td>Legacy band; most UV-series radios transmit it but it's a niche now</td>
+</tr>
+</table>
+
+<div class="issue med">
+<div class="t">The catch with these radios</div>
+<div class="d">Baofeng's stock channel programming includes frequencies outside PMR446 and outside your
+licence (the 888S is programmable well beyond 446 MHz, the UV-5R covers 400–520 MHz where the amateur
+band ends at 480 MHz). The hardware can; <b>you must not</b>. On PMR446 radios, leave them on the 16
+pre-set channels. On ham radios, stay inside your licence class. Also: the "airband receive"
+(108–136 MHz AM) is receive-only — receiving is fine, transmitting there is aviation and absolutely not.</div>
+</div>
+
+<h2><span class="num">02</span>Analogue Radios — Ranked (best value first)</h2>
+<p>Ranking weights licence-free ease, power, features and current price. PMR446 units are ranked among the
+ham radios so the value comparison is honest — but they're in a different league legally.</p>
+
+<div class="tbl-wrap">
+<table>
+<tr><th>#</th><th>Model</th><th>Bands covered</th><th>Power</th><th>Key features</th><th>Battery</th><th>Licence needed</th><th>Now / was</th></tr>
+<tr>
+  <td><b>1</b></td>
+  <td><b>UV-5R</b> (bundle, w/ earpiece)</td>
+  <td>VHF 136–174 + UHF 400–520 · FM 65–108 RX</td>
+  <td>5 W</td>
+  <td>128 ch, 50 CTCSS/104 DCS, VOX, torch, dual watch</td>
+  <td>1800 mAh</td>
+  <td class="warn">Ofcom ham (Fnd OK)</td>
+  <td class="good">£16.79 <s>£22.99</s></td>
+</tr>
+<tr>
+  <td><b>2</b></td>
+  <td><b>BF-888S</b> (PMR446, 2-pack)</td>
+  <td>UHF 446.0–446.2 (16 ch PMR446; wider programmable)</td>
+  <td>50 mW</td>
+  <td>Pre-set 16 ch, VOX, torch, USB charge, CTCSS/DCS</td>
+  <td>1500 mAh (~8 h)</td>
+  <td class="good">None — licence-free</td>
+  <td class="good">£13.79 /2 <s>£27.98</s> · single £6.99</td>
+</tr>
+<tr>
+  <td><b>3</b></td>
+  <td><b>UV-5R III</b> tri-band (bundle)</td>
+  <td>VHF 136–174 + 220–260 + UHF 400–480/520 · FM 65–108 RX</td>
+  <td>5 W</td>
+  <td>128 ch, VOX, wide/narrow, 3800 mAh — longest battery on the 5 W tier</td>
+  <td>3800 mAh</td>
+  <td class="warn">Ofcom ham (Fnd OK)</td>
+  <td class="good">£21.99 <s>£29.99</s></td>
+</tr>
+<tr>
+  <td><b>4</b></td>
+  <td><b>UV-5R Mini</b> (bundle)</td>
+  <td>VHF 136–174 + UHF 400–520 · AM airband 108–136 RX</td>
+  <td>5 W</td>
+  <td><b>Bluetooth app programming</b>, USB-C, airband RX, compact</td>
+  <td>1800 mAh</td>
+  <td class="warn">Ofcom ham (Fnd OK)</td>
+  <td class="good">£18.39 <s>£22.99</s></td>
+</tr>
+<tr>
+  <td><b>5</b></td>
+  <td><b>UV-82 UK</b> (dual PTT)</td>
+  <td>VHF 136–174 + UHF 400–520 · FM 65–108 RX</td>
+  <td>5 W</td>
+  <td><b>Dual PTT</b> — TX on two freqs at once, 1 W speaker (loudest at its class)</td>
+  <td>1800 mAh</td>
+  <td class="warn">Ofcom ham (Fnd OK)</td>
+  <td class="good">£17.99 <s>£23.99</s></td>
+</tr>
+<tr>
+  <td><b>6</b></td>
+  <td><b>UV-9R Pro</b> (IP68)</td>
+  <td>VHF 136–174 + UHF 400–520</td>
+  <td>8 W</td>
+  <td><b>IP68</b> (submersible), high-gain 701 antenna, VOX, hi/lo power</td>
+  <td>~2800 mAh</td>
+  <td class="warn">Ofcom ham (Fnd OK)</td>
+  <td>£23.99 (was —)</td>
+</tr>
+<tr>
+  <td><b>7</b></td>
+  <td><b>UV-5RM Plus</b></td>
+  <td>VHF 136–174 + 220–260 + UHF 400–520 · AM airband RX</td>
+  <td><b>10 W</b></td>
+  <td>999 ch, 1.77" colour screen, USB-C, one-key copy, BT-ready</td>
+  <td>2500 mAh</td>
+  <td class="warn">Ofcom ham (Fnd OK)</td>
+  <td class="good">£23.99 <s>£30.99</s></td>
+</tr>
+<tr>
+  <td><b>8</b></td>
+  <td><b>UV-5RH</b> (10W, colour screen)</td>
+  <td>VHF 136–174 + 220–260 + UHF 400–520 · AM airband RX</td>
+  <td><b>10 W</b></td>
+  <td>1.77" colour screen, 2500 mAh, airband RX</td>
+  <td>2500 mAh</td>
+  <td class="warn">Ofcom ham (Fnd OK)</td>
+  <td class="good">£23.69 <s>£29.99</s></td>
+</tr>
+<tr>
+  <td><b>9</b></td>
+  <td><b>BF-W31</b> (twin pack, IP54)</td>
+  <td>UHF 400–470 (PMR446-capable, 16 ch, 50 CTCSS/210 DCS)</td>
+  <td>~50 mW class</td>
+  <td><b>IP54 waterproof</b>, VOX, CHIRP/PC programmable</td>
+  <td>1500 mAh (~18 h)</td>
+  <td class="good">None — licence-free*</td>
+  <td class="good">£20.99 /2 <s>£33.98</s></td>
+</tr>
+<tr>
+  <td><b>10</b></td>
+  <td><b>UV-16 Pro V2</b> (IP68 + tactical antenna)</td>
+  <td>VHF 136–174 + UHF 400–520 · FM 87.5–108 RX</td>
+  <td><b>10 W</b></td>
+  <td><b>IP68</b>, 47 cm CS tactical antenna in box, USB-C</td>
+  <td>1800 mAh</td>
+  <td class="warn">Ofcom ham (Fnd OK)</td>
+  <td class="good">£26.99 <s>—</s></td>
+</tr>
+<tr>
+  <td><b>11</b></td>
+  <td><b>UV-9R Plus</b> (IP67)</td>
+  <td>VHF 136–174 + UHF 400–520</td>
+  <td>8 W</td>
+  <td>IP67 (1 m/30 min), VOX, torch, emergency alert</td>
+  <td>2800 mAh</td>
+  <td class="warn">Ofcom ham (Fnd OK)</td>
+  <td>£20.99 (was —)</td>
+</tr>
+<tr>
+  <td><b>12</b></td>
+  <td><b>UV-17 Pro</b></td>
+  <td>VHF 136–174 + 200–260 + UHF 400–520 (999 ch) · airband RX</td>
+  <td>5 W</td>
+  <td>Tri-band, <b>wireless frequency copy</b>, dual display, DTMF edit</td>
+  <td>1800 mAh</td>
+  <td class="warn">Ofcom ham (Fnd OK)</td>
+  <td>£22.99 (was —)</td>
+</tr>
+<tr>
+  <td><b>13</b></td>
+  <td><b>UV-5RH Pro GPS</b> (full bundle)</td>
+  <td>VHF 136–174 + 220–260 + UHF 400–520 · AM airband RX</td>
+  <td><b>10 W</b></td>
+  <td><b>GPS + BeiDou</b> location sharing, APRS, 640 ch, USB-C, NOAA wx</td>
+  <td>2500 mAh (~15 h)</td>
+  <td class="warn">Ofcom ham (Fnd OK)</td>
+  <td class="good">£36.59 <s>£60.96</s></td>
+</tr>
+<tr>
+  <td><b>14</b></td>
+  <td><b>UV-32</b> (GPS + BT)</td>
+  <td>VHF 136–174 + 220–260 + UHF 400–520 · AM airband RX · FM RX</td>
+  <td><b>10 W</b></td>
+  <td><b>Bluetooth app programming</b>, GPS, 2.0" colour screen</td>
+  <td>2500 mAh</td>
+  <td class="warn">Ofcom ham (Fnd OK)</td>
+  <td class="good">£37.69 <s>£48.99</s></td>
+</tr>
+<tr>
+  <td><b>15</b></td>
+  <td><b>AR-152 Pro</b> (GPS endurance)</td>
+  <td>VHF 136–174 + 220–260 + UHF 400–520 + airband RX</td>
+  <td><b>10 W</b></td>
+  <td><b>12,000 mAh</b> (5–7 days TX, 5–15 days standby), GPS, BT programming, military-grade shell</td>
+  <td>12000 mAh</td>
+  <td class="warn">Ofcom ham (Fnd OK)</td>
+  <td class="good">£55.99 <s>£78.99</s></td>
+</tr>
+</table>
+</div>
+<p style="font-size:12.5px;color:var(--dim);">* BF-W31: sold on the 400–470 MHz range — to stay licence-free in the UK, programme it to the 446.0–446.2 PMR446 sub-band. The 888S arrives pre-set to those 16 channels, so it's the zero-setup one.</p>
+
+<div class="issue low">
+<div class="t">The shortlist, honestly</div>
+<div class="d">
+<b>No licence, just work:</b> BF-888S 2-pack — £13.79, done.<br>
+<b>Cheapest real ham radio:</b> UV-5R bundle — £16.79. The value king of the list.<br>
+<b>Most features per pound:</b> UV-5RM Plus or UV-5RH at £23–24 — 10 W, colour screen, USB-C for the price of a 5 W radio elsewhere.<br>
+<b>Wet weather:</b> UV-16 Pro V2 — IP68 + 10 W + big antenna in the box at £26.99 is the best waterproof value here.<br>
+<b>Serious play:</b> UV-5RH Pro GPS — the location-sharing radio, £36.59 in the full bundle.
+</div>
+</div>
+
+<h2><span class="num">03</span>Digital (DMR) — where the excitement is</h2>
+<div class="tbl-wrap">
+<table>
+<tr><th>Model</th><th>Bands</th><th>Power</th><th>What makes it digital</th><th>Battery</th><th>Licence</th><th>Now / was</th></tr>
+<tr>
+  <td><b>DM-32 (DM-32UV)</b></td>
+  <td>VHF 136–174 + UHF 400–520 · AM airband RX · FM RX</td>
+  <td>10 W</td>
+  <td><b>DMR Tier I/II, dual time slots</b> (two conversations per frequency), GPS + <b>APRS</b>, digital text/position data, <b>analogue FM fallback</b> so it still talks to the UV series</td>
+  <td>2500 mAh, USB-C</td>
+  <td class="warn">Ofcom ham (Fnd OK) for VHF/UHF</td>
+  <td class="good">£65.69 <s>£79.99</s></td>
+</tr>
+</table>
+</div>
+<p><b>Why digital is the exciting bit:</b> DMR doesn't just get louder — it uses error-corrected digital
+voice, so audio quality holds at the edge of range where analogue degrades into mush. Two time slots
+double channel capacity, and GPS+APRS means your position rides along with the voice. The fallback to
+analogue FM is the smart part: it's not a dead-end format, it's an upgrade path.</p>
+<p><b>Why most people shouldn't start here:</b> it's more than double the price of the best analogue
+value picks, the DMR ecosystem for walkie-talkie use is thinner, and a first radio should be simple.
+Analogue is the way to go now; the DM-32 is what you buy when you've built a team around the analogue
+set and want the data layer.</p>
+
+<h2><span class="num">04</span>Antennas &amp; Power — the real range math</h2>
+
+<h3>The wattage myth</h3>
+<p>Range scales with the <b>fourth root</b> of power: doubling watts (5 W → 10 W) buys you only about
+<b>40% more range</b>, and the extra power heats the radio and drains the battery faster. A 10 W radio
+is worth it for punch-through in towns and through buildings — but the single biggest range win is
+still <b>position and line of sight</b>, then <b>the antenna</b>.</p>
+
+<h3>Antenna matching matters more than antenna size</h3>
+<p>A whip is a quarter-wave resonator for <b>one band</b>. A VHF antenna on a UHF frequency (or vice
+versa) isn't "a bit weaker" — the impedance mismatch reflects power back into the transmitter, so you
+can get <b>less range and more PA stress</b> than the stock antenna. When upgrading, buy the version
+tuned to the band you'll actually transmit on: VHF 144–146 / UHF 430–440.</p>
+
+<h3>Recommended external antennas (for this range of radios)</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>Antenna</th><th>Type / band</th><th>Gain class</th><th>Best for</th><th>Notes</th></tr>
+<tr>
+  <td><b>NA-771</b> (VHF or UHF)</td>
+  <td>High-gain whip, ~4 dB over stock</td>
+  <td>★★</td>
+  <td>Default upgrade for the UV-5R / 5RH / 5R Mini / 82 — all use the SMA-style plug these fit</td>
+  <td>Comes in many bundles here (UV-5RH antenna bundle £24.99); safe at 10 W</td>
+</tr>
+<tr>
+  <td><b>CS tactical 18.8"</b> (foldable)</td>
+  <td>Foldable whip, VHF or UHF</td>
+  <td>★★★</td>
+  <td>Best handheld compromise — real gain, folds to jacket length; offered in UV-32 / UV-16 Pro bundles</td>
+  <td>Longer = more gain <i>and</i> more torque on the connector; keep the base tight</td>
+</tr>
+<tr>
+  <td><b>CS tactical 42"</b> (foldable)</td>
+  <td>Long foldable whip, VHF or UHF</td>
+  <td>★★★★</td>
+  <td>Fixed/mobile work — car window, repeater feed, base at a campsite</td>
+  <td>Too long for daily handheld carry; the UV-16 Pro V2 bundle ships with the 47 cm version</td>
+</tr>
+<tr>
+  <td><b>SRH805S stubby</b></td>
+  <td>Shortened stubby, VHF/UHF</td>
+  <td>★</td>
+  <td>Size-constrained use (UV-5R Mini bundle option)</td>
+  <td>Lower gain than stock-length — only if you genuinely need the length</td>
+</tr>
+<tr>
+  <td><b>"701" high-gain</b> (UV-9R Pro stock)</td>
+  <td>Upgraded stock whip</td>
+  <td>★½</td>
+  <td>Already in the box on the UV-9R Pro — measurable improvement over older 9R Plus stock per the site's own test</td>
+  <td>The example of "check what ships in the box before buying an upgrade"</td>
+</tr>
+</table>
+</div>
+
+<h3>Band-by-band: power, antenna, and what the physics allows</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>Band</th><th>What it is good for</th><th>Typical handheld range (open terrain)</th><th>Antenna advice</th></tr>
+<tr>
+  <td><b>PMR446</b> 446 MHz, 50 mW</td>
+  <td>Short-range, zero paperwork — family, site, events</td>
+  <td>~1–2 km open; a few hundred metres urban/wooded. 50 mW caps it — no legal upgrade</td>
+  <td>Stock antennas are UHF-tuned and fine. An NA-771-UHF helps a little; don't expect miracles at 50 mW</td>
+</tr>
+<tr>
+  <td><b>2 m</b> (144–146 MHz VHF)</td>
+  <td>Longer hops than UHF — lower frequency bends around terrain better; good for hills/mountain work</td>
+  <td>~2–5 km open at 5 W; 10 W + hill + NA-771 VHF can push 10 km+ line-of-sight</td>
+  <td>VHF-tuned whips only. Same antenna is physically longer than the UHF one — match the band</td>
+</tr>
+<tr>
+  <td><b>70 cm</b> (430–440 MHz UHF)</td>
+  <td>Repeaters, local work; punches better through buildings/leaves than VHF</td>
+  <td>~1–3 km open at 5 W; 10 W + good antenna + line of sight ~5–10 km</td>
+  <td>UHF-tuned whips; the tactical foldables are the big win here for mobile use</td>
+</tr>
+<tr>
+  <td><b>220–260 MHz</b> (1.25 m, tri-band models)</td>
+  <td>Quiet band, decent propagation, less congestion</td>
+  <td>Similar to 2 m — good middle ground for regional work</td>
+  <td>Needs a 220–260 MHz-tuned antenna for best results; stock whips are a compromise</td>
+</tr>
+<tr>
+  <td><b>Airband 108–136 MHz (RX only)</b></td>
+  <td>Monitoring aircraft traffic — receive only on these radios</td>
+  <td>Receive range is generous — VHF airband is a broadcast signal from aircraft at altitude</td>
+  <td>Any VHF antenna works for receive; a dedicated airband stubby gives cleanest audio</td>
+</tr>
+</table>
+</div>
+
+<div class="issue high">
+<div class="t">What actually gets you range, in order</div>
+<div class="d">1. Climb a hill / get line of sight (can be 2–3× range). 2. Correct <b>band-matched</b> antenna
+(NA-771 minimum, tactical foldable for serious work). 3. 10 W over 5 W (≈40% more). 4. Low power mode
+you don't need. The "long range" marketing on the 50 mW PMR radios is doing heavy lifting — physics isn't.</div>
+</div>
+
+<h2><span class="num">05</span>Verdict</h2>
+<p><b>Analogue is the way to go</b> for this range: the UV-5R at £16.79 is the best radio per pound in the
+whole shop, the 10 W tier (UV-5RM Plus / UV-5RH) at ~£24 is where power and value cross, and the
+licence-free BF-888S removes the paperwork entirely if you want none of it. Get the Foundation
+licence (cheap, one written test), grab two UV-5Rs or one UV-5RH, add an NA-771 in the right band,
+and you're ahead of 90% of the people on the hill. The DM-32 is the exciting next step, not the first one.</p>
+
+<footer>
+  Source: <a href="https://baofengradio.co.uk/walkie-talkies/" style="color:var(--cyan)">baofengradio.co.uk/walkie-talkies</a>
+  (48 SKUs, 16 models, captured 27 Nov 2026). Licence classes: Ofcom amateur licence — Foundation / Intermediate / Full, 2 M band.
+  <a href="/field-notes-public/" style="color:var(--dim)">← Back to the index</a>
+</footer>
+
+</div>
+</body>
+</html>
