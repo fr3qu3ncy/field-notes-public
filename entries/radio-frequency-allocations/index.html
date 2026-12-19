@@ -175,6 +175,7 @@ Every frequency band allocated in the UK, what it's used for, how the spectrum i
 modes (CW, SSB, FM, digital protocols), and the corresponding antenna lengths (half-wave and quarter-wave
 dipole). The <b>Useful Frequencies</b> section covers the frequencies you actually want to listen to —
 ADS-B, GPS, weather, aviation, DMR, APRS, FT8, PSK31, RTTY, and UK broadcast.
+The <b>UK CB section</b> covers both 27 MHz channel plans — UK “27/81” and EU/CEPT — with all 40 channels and the key operating frequencies.
 </p>
 <div class="pdfbar"><a class="pdfbtn" href="radio-frequency-allocations.pdf" download>Download print-optimized PDF (repeating table headers)</a></div>
 <div class="note">
@@ -340,7 +341,111 @@ Minimum dial settings: 1843 kHz (160 m), 3603 kHz (80 m), 7053 kHz (40 m).
 <p>The guide above tells you <b>what</b> to build for each band; this section tells you <b>how</b> — materials, steps, and the mistakes that make each type fail. All lengths assume the ≈ 5% shortening; if your SWR is high, shorten the active element a few cm at a time. A <b>1:1 balun</b> is a toroid transformer that stops common-mode current on the feedline; a <b>4:1 unun</b> steps a high-impedance feed point (≈ 250 Ω) down to ≈ 50 Ω — both are 10-minute builds on a small ferrite ring, or available pre-made.</p>
 <div class="card build"><div class="build-h"><div class="bi"><function svg_dipole at 0x7fb4dffb2ca0></div><h3>Half-wave dipole</h3></div><p class="bwhat">Two equal elements totalling λ/2, fed in the middle. The reference antenna — omnidirectional, 50 Ω at the feed point, and the right first build for almost any HF band.</p><ol class="bsteps"><li>Cut two equal elements: <span class="code">136 / f(MHz)</span> metres each — the factor already includes the ≈ 5% shortening for wire velocity and end effects. 20 m → 9.6 m each side.</li><li>Use 12–14 AWG copper or aluminium wire. Join the two at the centre on an insulator (wooden dowel, nylon clamp) so the elements stay parallel.</li><li>Connect 50 Ω coax straight to the centre join (centre conductor to one element, braid to the other) — no balun needed when it's hung in the air.</li><li>Hang it 5–10 m above ground, horizontal, with a few metres of clear space all round.</li><li>Check SWR on band and trim: high SWR → shorten, low → lengthen (a few cm at a time).</li></ol><div class="note"><b>Pitfalls:</b> The two elements must be parallel and in the same plane — a twisted join makes a figure-of-eight mess. Keep the feedline away from the elements: parallel runs couple RF onto the coax braid and distort the pattern.</div></div><div class="card build"><div class="build-h"><div class="bi"><function svg_vertical at 0x7fb4dffb2d40></div><h3>Quarter-wave vertical + radials</h3></div><p class="bwhat">A 1/4 λ vertical over 3–4 ground radials. Half the footprint of a dipole and easy against a wall or mast. The radials are the ground half of the antenna — without them it's a broken dipole.</p><ol class="bsteps"><li>Vertical length: <span class="code">73 / f(MHz)</span> metres. 20 m → 3.7 m.</li><li>Lay 3–4 radials, each ≈ the same length as the vertical, spread at 90° to each other, as flat as you can get (0–10° from horizontal).</li><li>Insulate the base of the vertical (PVC sleeve or mast clip) and fix it upright.</li><li>Connect the coax: centre conductor to the vertical, braid to the radials.</li><li>If the SWR is off, add a 4:1 balun at the base.</li></ol><div class="note"><b>Pitfalls:</b> No radials = no antenna — a bare vertical is a dipole with one half missing: poor match, weak signal. More, lower and longer radials all help; a car roof or a sheet of aluminium under the base both work as ground planes.</div></div><div class="card build"><div class="build-h"><div class="bi"><function svg_vertical at 0x7fb4dffb2d40></div><h3>5/8-wave vertical</h3></div><p class="bwhat">A 5/8 λ vertical with 4 radials: 2–3 dB more gain and a lower angle of radiation than a 1/4-wave. The FM workhorse on 6 m / 2 m.</p><ol class="bsteps"><li>Vertical: <span class="code">0.625 × 300 / f(MHz)</span> metres, then shorten ≈ 5%. 2 m → ≈ 1.25 m.</li><li>Lay 4 radials at ≈ 1/4 λ (73 / f metres), spread at 90°.</li><li>Fit a <b>4:1 unun at the base</b> — a 5/8-wave vertical has ≈ 250 Ω at the feed point, so a bare 50 Ω coax connection shows terrible SWR.</li><li>Mount, feed, and confirm resonance with an analyzer or NanoVNA.</li></ol><div class="note"><b>Pitfalls:</b> The 4:1 unun is not optional — without it the radio sees ≈ 250 Ω and most of the power reflects back. That is the #1 reason 5/8 verticals 'don't work'. A 4:1 toroid unun or the tuner's ATU both fix it.</div></div><div class="card build"><div class="build-h"><div class="bi"><function svg_jpole at 0x7fb4dffb2f20></div><h3>J-pole</h3></div><p class="bwhat">One continuous wire bent into a J: a 1/4 λ radiator with a stub running down one side, shorted at the bottom (total 11/16 λ). Self-resonant, no radials, no ground plane — the best first VHF antenna. The same shape in ½″ copper pipe with a T-fitting and an adjustable feed point is the classic 2 m build.</p><ol class="bsteps"><li>Cut one length: <span class="code">11/16 × 300 / f(MHz)</span> metres (shorten ≈ 5%). 2 m → ≈ 1.35 m.</li><li>Bend it <span class="code">3/8 × 300 / f</span> metres from one end — that end is the radiator (points up); the rest is the stub. 2 m: bend at ≈ 77 cm from the top.</li><li>Run the stub down parallel to the radiator, spaced 1–2 cm (about a wire diameter), joined at the bottom.</li><li>Feed the bottom join: centre conductor to the stub side, braid to the radiator side — no balun.</li><li>Mount on a non-conductive bracket (wood, PVC, plastic). Target SWR &lt; 1.5:1; if high, shorten the stub a few cm at a time.</li></ol><div class="note"><b>Pitfalls:</b> Keep every metal object (bracket, mast, car body) a few cm away — a J-pole bolted to a metal roof detunes badly. If the SWR changes when you touch the coax, that's common-mode current: add a 5–10 turn ferrite choke or a 1:1 balun at the feed. Pipe builders get the same result by sliding the feed point along the stub until the NanoVNA dip lands on frequency.</div></div><div class="card build"><div class="build-h"><div class="bi"><function svg_yagi at 0x7fb4dffb2fc0></div><h3>Yagi</h3></div><p class="bwhat">A boom carrying a reflector (behind, longest), a driven dipole (centre), and one or more directors (front, shortest). 5–10 dB of gain in one direction — the antenna for working a bearing hard, or nulled out on the noise.</p><ol class="bsteps"><li>Two-element geometry (the portability sweet spot): driven ≈ 0.47 λ, reflector ≈ 0.50 λ, spacing ≈ 0.1–0.15 λ. 2 m: driven ≈ 97 cm, reflector ≈ 103 cm, boom ≈ 30 cm.</li><li>Use 3/8″ aluminium tube (or thick wire) on a non-conductive boom (PVC, wood, plastic).</li><li>Fix the reflector and director perpendicular to the boom, insulated (PVC sleeve, nylon clip).</li><li>Split the driven element at its middle and feed the gap with a 1:1 balun — a split-dipole feed is ≈ 30–50 Ω and common-mode prone.</li><li>Point the directors at what you want to hear.</li></ol><div class="note"><b>Pitfalls:</b> The driven element must be insulated from the boom — a shorted driven element is a dead antenna. More elements = more gain but a narrower beam; 2–3 is the sweet spot for portability. On UHF a 4-element Yagi is narrow — a few degrees off-aim costs a lot of signal.</div></div><div class="card build"><div class="build-h"><div class="bi"><function svg_longwire at 0x7fb4dffb2e80></div><h3>End-fed half-wave (EFHW)</h3></div><p class="bwhat">A dipole with the feed point moved to one end, stepped down by a 49:1 unun. One wire, one feed point, no second element — the go-to for 'one tree, one window'. A 40 m wire also works on its harmonics up the band.</p><ol class="bsteps"><li>Wire: <span class="code">468 / f(MHz)</span> feet — 40 m → ≈ 66 ft (20 m). 12–14 AWG insulated copper or copper-clad.</li><li>Wind a 49:1 unun on an FT240-43 ferrite toroid with 14 AWG enamelled wire: twist two lengths together for 2 turns (the primary), then continue the long length for 12 more turns (14 total) — 7:1 turns = 49:1.</li><li>Run one end of the antenna wire through the unun: centre conductor to the wire, braid to ground.</li><li>Run the far end of the wire up and away — as straight and high as possible.</li><li>Add a 1:1 coax choke (5–10 turns of coax through an FT240-31) near the feed point.</li><li>Tune: high SWR → shorten the wire a few cm.</li></ol><div class="note"><b>Pitfalls:</b> Miscounted turns change the ratio — count carefully (2 + 12 = 14). Without the 1:1 choke, RF runs down the coax braid and the pattern collapses. An FT240-43 handles ≈ 100 W SSB; a 100–150 pF capacitor across the unun helps the 15 m / 10 m ends.</div></div><div class="card build"><div class="build-h"><div class="bi"><function svg_loop at 0x7fb4dffb2de0></div><h3>Tuned loop (MF / AFU)</h3></div><p class="bwhat">An air-core wire loop with a variable capacitor, resonated to the frequency. Narrow bandwidth (high Q) — it rejects everything off-frequency, and its figure-of-8 pattern nulls local interference. The portable answer for LF / medium wave.</p><ol class="bsteps"><li>Build a 1–1.5 m (2–4 ft) round or square frame from wood, plastic or PVC — not metal.</li><li>Wind 6–8 mm OFC around the frame in a box (solenoid) winding — every turn in the same plane: ≈ 8 turns on a 4 ft loop, ≈ 18 on a 2 ft loop.</li><li>Connect one end of the winding to a 10–365 pF AM tuning capacitor (use a 2-section capacitor for full MW coverage); the other end to ground.</li><li>Connect three ways: inductively (hold the receiver within 20–30 cm — the loop's field drives its ferrite), a direct tap on the winding, or a small coupling loop.</li><li>Tune the capacitor until the signal peaks. Rotate the loop so its face points at the station — and use the sides to null local interference.</li></ol><div class="note"><b>Pitfalls:</b> A metal frame shorts the loop out. Keep it away from mains transformers, PC power supplies and LED drivers — they drown out MW. Bigger loop = more gain; if you can't cover the whole band, the second capacitor section adds the extra capacitance. Moving the loop even a metre changes the tuning.</div></div><div class="card build"><div class="build-h"><div class="bi"><function svg_longwire at 0x7fb4dffb2e80></div><h3>Long wire + tuner</h3></div><p class="bwhat">Any wire, any length, matched by a tuner. The simplest 'I want to try HF' antenna: 20–50 m of wire along a roofline and an ATU.</p><ol class="bsteps"><li>Run 20–50 m of wire as high and long as you can (roofline, trees, fence).</li><li>Keep it clear of mains, power lines and gutters.</li><li>Feed with coax to an external tuner (or the radio's built-in ATU); tune for SWR &lt; 2:1 per band.</li><li>Add a counterpoise (20–30 m of wire or a ground spike) at the tuner end — essential on the lower bands.</li></ol><div class="note"><b>Pitfalls:</b> Don't run the feedline parallel to the wire — it couples in RF and the pattern collapses. Without a counterpoise it's a half-wave with one half missing. Longer and higher is always better, up to a point.</div></div><div class="card build"><div class="build-h"><div class="bi"><function svg_whip at 0x7fb4dffb3060></div><h3>Telescopic whip (portable)</h3></div><p class="bwhat">The pack-and-go: a telescopic mast at 1/4 λ with 3–4 radials, or any length through a tuner. What you already carry.</p><ol class="bsteps"><li>Set the whip to 1/4 λ for VHF (FM ≈ 77 cm, 2 m = 52 cm); on HF extend it fully and use a tuner.</li><li>Deploy 3–4 radials: 1/4 λ if you have the space, 10–30 cm still helps a lot on VHF; 1–2 m or a ground spike on HF.</li><li>Connect the coax: centre to the whip, braid to the radials / ground.</li><li>On a car: the body IS the ground plane — clip the braid to it and skip the radials.</li></ol><div class="note"><b>Pitfalls:</b> A whip on its own is ≈ −6 dB versus a matched dipole — it works, but it's a compromise. Skipping the radials is the #1 portable mistake.</div></div><div class="card build"><div class="build-h"><div class="bi"><function svg_patch at 0x7fb4dffb3100></div><h3>PCB / patch (UHF micro-scale)</h3></div><p class="bwhat">At GPS and ADS-B frequencies (1.0–1.6 GHz) the ground plane is part of the antenna. A ≈ £10 PCB antenna is the no-compromise answer — buy it, don't build it.</p><ol class="bsteps"><li>Buy a PCB tri-band antenna (GPS / ADS-B, u-blox LEA/NEO style).</li><li>Feed it with a short, straight run of 50 Ω coax — don't coil it.</li><li>Mount on plastic or with spacers, clear of metal within a few cm.</li><li>Connect to the SDR; no tuning needed.</li></ol><div class="note"><b>Pitfalls:</b> Mounting a patch on bare metal makes the metal the ground plane and detunes it. Coiled feed coax couples in signal.</div></div>
 
-<h2><span class="num">08</span>Sources</h2>
+<h2><span class="num">08</span>UK CB Radio — 27 MHz Citizens Band (Ranges, Channels, Key Frequencies)</h2>
+<p>CB is <b>licence-exempt</b> in the UK since 8 December 2006 (FM/PM); AM and SSB were added in 2014
+under <a href="https://www.erodocdb.dk/docs/doc98/official/pdf/ECCDec1103.pdf">ECC Decision (11)03</a>.
+The 27 MHz band is shared with the Ministry of Defence, so CB is a <b>secondary</b> service: you must not
+cause harmful interference, you must accept MOD interference, and you get no protection. Equipment must
+conform to Ofcom's Interface Requirements — <span class="code">IR 2027</span> (FM/PM) and
+<span class="code">IR 2027.2</span> (AM/SSB); new kit carries the CE mark under the Radio Equipment
+Directive. Pre-2001 type-approval sets (MPT 1320 “CB 27/81”, MPT 1382 “PR 27/97”, MPT 1333,
+ETS 300 135 / EN 300 433) may be used for their useful life. Amplifiers (“burners”/“boosters”) and
+converted radios are illegal.</p>
+<h3>Two channel plans — UK and EU/CEPT</h3>
+<div class="grid2">
+  <div class="card">
+    <h3><span class="tag amber">UK</span> UK Channels (“27/81”) · 27.60125 – 27.99125 MHz</h3>
+    <ul>
+      <li><b>40 channels</b>, 10 kHz spacing, in strict order: Ch 1 = 27.60125 MHz … Ch 40 = 27.99125 MHz.</li>
+      <li>Modes: <b>FM/PM only</b> — max 4 W carrier output.</li>
+      <li><b>UK only</b> — Ofcom: equipment incorporating the UK channels may not be used abroad.</li>
+      <li>Kit markings: <span class="code">CB 27/81</span> (MPT 1320) or <span class="code">PR 27/97</span> (MPT 1382).</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3><span class="tag cyan">EU</span> EU/CEPT Channels · 26.965 – 27.405 MHz</h3>
+    <ul>
+      <li><b>40 channels</b>, 10 kHz spacing — but channel numbers don't always climb in frequency order.</li>
+      <li>Modes: <b>FM/PM, AM (DSB) and SSB</b> — 4 W carrier (FM/PM), 4 W ERP RMS (AM), 12 W PEP ERP (SSB).</li>
+      <li>Harmonised across CEPT/ECC — may be permitted in other countries; check each one before travelling.</li>
+      <li>Kit markings: <span class="code">CEPT PR 27 GB</span> · <span class="code">ETS 300 135</span> · <span class="code">EN 300 433</span>.</li>
+    </ul>
+  </div>
+</div>
+<div class="note"><b>Same channel number ≠ same frequency.</b> Ch 19 is 27.78125 MHz on the UK plan but
+27.185 MHz on the EU/CEPT plan — a UK-plan FM rig will not hear an EU-plan AM rig. Two radios only meet
+when they share plan, channel <i>and</i> mode. The EU plan also excludes five centre frequencies
+(26.995, 27.045, 27.095, 27.145, 27.195 MHz) and parks Ch 23 (27.255 MHz) above Ch 24/25 — that's the
+official plan, not a typo.</div>
+<h3>All 40 channels — UK &amp; EU/CEPT frequencies</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:7%">Ch</th><th style="width:20%">UK (FM/PM)</th><th style="width:20%">EU/CEPT (FM/PM · AM · SSB)</th><th>Convention (both plans)</th></tr></thead>
+<tbody>
+<tr><td class="f">1</td><td class="f">27.60125</td><td class="f">26.965</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr><td class="f">2</td><td class="f">27.61125</td><td class="f">26.975</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr><td class="f">3</td><td class="f">27.62125</td><td class="f">26.985</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr><td class="f">4</td><td class="f">27.63125</td><td class="f">27.005</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr><td class="f">5</td><td class="f">27.64125</td><td class="f">27.015</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr><td class="f">6</td><td class="f">27.65125</td><td class="f">27.025</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr><td class="f">7</td><td class="f">27.66125</td><td class="f">27.035</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr><td class="f">8</td><td class="f">27.67125</td><td class="f">27.055</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr style="background:rgba(242,169,59,.07)"><td class="f">9</td><td class="f">27.68125</td><td class="f">27.065</td><td><span class="tag amber">emergency</span>Emergencies &amp; assistance only</td></tr>
+<tr><td class="f">10</td><td class="f">27.69125</td><td class="f">27.075</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr><td class="f">11</td><td class="f">27.70125</td><td class="f">27.085</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr><td class="f">12</td><td class="f">27.71125</td><td class="f">27.105</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr><td class="f">13</td><td class="f">27.72125</td><td class="f">27.115</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr style="background:rgba(242,169,59,.07)"><td class="f">14</td><td class="f">27.73125</td><td class="f">27.125</td><td><span class="tag cyan">calling</span>Call here, agree a channel, then move</td></tr>
+<tr><td class="f">15</td><td class="f">27.74125</td><td class="f">27.135</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr><td class="f">16</td><td class="f">27.75125</td><td class="f">27.155</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr><td class="f">17</td><td class="f">27.76125</td><td class="f">27.165</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr><td class="f">18</td><td class="f">27.77125</td><td class="f">27.175</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr style="background:rgba(242,169,59,.07)"><td class="f">19</td><td class="f">27.78125</td><td class="f">27.185</td><td><span class="tag green">mobile</span>Drivers &amp; convoys</td></tr>
+<tr><td class="f">20</td><td class="f">27.79125</td><td class="f">27.205</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr><td class="f">21</td><td class="f">27.80125</td><td class="f">27.215</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr><td class="f">22</td><td class="f">27.81125</td><td class="f">27.225</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr><td class="f">23</td><td class="f">27.82125</td><td class="f">27.255</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr><td class="f">24</td><td class="f">27.83125</td><td class="f">27.235</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr><td class="f">25</td><td class="f">27.84125</td><td class="f">27.245</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr><td class="f">26</td><td class="f">27.85125</td><td class="f">27.265</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr><td class="f">27</td><td class="f">27.86125</td><td class="f">27.275</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr><td class="f">28</td><td class="f">27.87125</td><td class="f">27.285</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr><td class="f">29</td><td class="f">27.88125</td><td class="f">27.295</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr><td class="f">30</td><td class="f">27.89125</td><td class="f">27.305</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr><td class="f">31</td><td class="f">27.90125</td><td class="f">27.315</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr><td class="f">32</td><td class="f">27.91125</td><td class="f">27.325</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr><td class="f">33</td><td class="f">27.92125</td><td class="f">27.335</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr><td class="f">34</td><td class="f">27.93125</td><td class="f">27.345</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr><td class="f">35</td><td class="f">27.94125</td><td class="f">27.355</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr><td class="f">36</td><td class="f">27.95125</td><td class="f">27.365</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr><td class="f">37</td><td class="f">27.96125</td><td class="f">27.375</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr><td class="f">38</td><td class="f">27.97125</td><td class="f">27.385</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr><td class="f">39</td><td class="f">27.98125</td><td class="f">27.395</td><td><span style="color:var(--dim)">—</span></td></tr>
+<tr><td class="f">40</td><td class="f">27.99125</td><td class="f">27.405</td><td><span style="color:var(--dim)">—</span></td></tr>
+</tbody></table></div>
+<h3>Key operating channels</h3>
+<div class="big3">
+  <div class="big3-item"><span class="big3-lbl">Ch 9 · Emergency</span><span class="big3-f">27.68125 / 27.065</span><span class="big3-n">UK / EU-CEPT MHz — emergencies &amp; assistance only, volunteer-monitored. Not a substitute for 999 or marine VHF.</span></div>
+  <div class="big3-item"><span class="big3-lbl">Ch 14 · Calling</span><span class="big3-f">27.73125 / 27.125</span><span class="big3-n">UK / EU-CEPT MHz — call on 14, agree a quiet channel, then move to keep 14 clear.</span></div>
+  <div class="big3-item"><span class="big3-lbl">Ch 19 · Mobile</span><span class="big3-f">27.78125 / 27.185</span><span class="big3-n">UK / EU-CEPT MHz — the drivers' channel: mobile and convoy working.</span></div>
+</div>
+<p>These are <b>operating conventions, not legal requirements</b> (Ofcom) — but everyone on the band
+expects them, and other channels often carry local conventions; respect them. CB is simplex (TX = RX on
+the same channel), and nobody officially monitors it — it is not a substitute for 999 or marine distress.</p>
+<h3>Power limits — what keeps CB licence-free</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:34%">Mode</th><th style="width:26%">Channels</th><th>Max power</th></tr></thead>
+<tbody>
+<tr><td>FM / PM</td><td>UK &amp; EU/CEPT</td><td class="f">4 W carrier output</td></tr>
+<tr><td>AM (double sideband, DSB)</td><td>EU/CEPT only</td><td class="f">4 W ERP (RMS)</td></tr>
+<tr><td>SSB (single sideband)</td><td>EU/CEPT only</td><td class="f">12 W ERP (peak envelope power)</td></tr>
+<tr><td>Any mode, integral antenna</td><td>Either</td><td class="f">4 W ERP</td></tr>
+</tbody></table></div>
+<div class="note"><b>Also worth knowing:</b> 934 MHz CB was prohibited from 1 January 1999 (spec MPT 1321
+withdrawn in 1988) — anything sold as “934 MHz CB” is scrap. Never transmit with the antenna within
+15 cm of your face, don't fit long aerials to vehicles, and get the vessel master's permission before
+using CB at sea.</div>
+
+<h2><span class="num">09</span>Sources</h2>
 <ul>
   <li>Ofcom — UK Frequency Allocation Table (UKFAT): <a href="https://www.ofcom.org.uk/siteassets/resources/documents/spectrum/spectrum-information/frequency-allocation-table/uk-frequency-allocation-table.pdf?v=420751">ofcom.org.uk (PDF, 253 pp)</a></li>
   <li>RSGB — Band Plan 2026 (effective 1 Jan 2026): <a href="https://rsgb.org/main/operating/band-plans/">rsgb.org</a></li>
@@ -348,10 +453,12 @@ Minimum dial settings: 1843 kHz (160 m), 3603 kHz (80 m), 7053 kHz (40 m).
   <li>NATS UK AIP — Stansted EGSS &amp; Luton EGGW aerodrome charts (AD 2.18 communication facilities): <a href="https://www.aurora.nats.co.uk/htmlAIP/Publications/2026-11-26-AIRAC/html/eAIP/EG-AD-2.EGSS-en-GB.html">aurora.nats.co.uk</a></li>
   <li>UK Military AIP — Mildenhall EGUN &amp; Lakenheath EGUL: <a href="https://www.aidu.mod.uk/aip/pdf/ad/EGUN-Mildenhall-Textual.pdf">aidu.mod.uk</a> · <a href="https://www.aidu.mod.uk/aip/pdf/ad/EGUL-Lakenheath-Textual.pdf">EGUL</a></li>
   <li>USAFE Mildenhall — published radio frequencies: <a href="https://www.mildenhall.af.mil/Contact-Us/Mid-Air-Collision-Avoidance/">mildenhall.af.mil</a></li>
+  <li>Ofcom — Citizens' Band (CB) radio spectrum use: information and operation (March 2018): <a href="https://www.ofcom.org.uk/siteassets/resources/documents/spectrum/spectrum-enforcement/citizens-band.pdf?v=335136">ofcom.org.uk (PDF)</a></li>
+  <li>ECC Decision (11)03 — harmonised use of frequencies for CB radio equipment (June 2011): <a href="https://www.erodocdb.dk/docs/doc98/official/pdf/ECCDec1103.pdf">erodocdb.dk (PDF)</a></li>
   <li>Antenna formulas: λ/2 = c / 2f, λ/4 = c / 4f, c = 299,792,458 m/s</li>
 </ul>
 <footer>
-  Field Notes · Radio Frequency Allocations · 4 Nov 2026 · updated 18 Dec 2026 · <a href="/field-notes-public/">← Back to the index</a>
+  Field Notes · Radio Frequency Allocations · 4 Nov 2026 · updated 19 Dec 2026 · <a href="/field-notes-public/">← Back to the index</a>
 </footer>
 </div>
 </body>
